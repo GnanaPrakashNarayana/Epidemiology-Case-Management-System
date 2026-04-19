@@ -1,0 +1,68 @@
+<template>
+    <lightning-card title="Contact Elicitation" icon-name="standard:contact">
+        <div class="slds-p-horizontal_medium">
+            <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        label="Full Name"
+                        value={form.fullName}
+                        data-field="fullName"
+                        required
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Relationship"
+                        value={form.relationship}
+                        options={relationshipOptions}
+                        data-field="relationship"
+                        required
+                        onchange={handleInputChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        type="date"
+                        label="Exposure Date"
+                        value={form.exposureDate}
+                        data-field="exposureDate"
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        type="tel"
+                        label="Phone"
+                        value={form.phone}
+                        data-field="phone"
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+            </div>
+
+            <div class="slds-m-bottom_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Add Contact"
+                    onclick={handleAdd}
+                    disabled={isAdding}>
+                </lightning-button>
+            </div>
+
+            <template lwc:if={hasError}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <lightning-datatable
+                key-field="Id"
+                data={contacts}
+                columns={columns}
+                onrowaction={handleRowAction}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>
