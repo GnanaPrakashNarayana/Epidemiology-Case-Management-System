@@ -1,18 +1,51 @@
-# Salesforce DX Project: Next Steps
+Create a README.md at the repo root for the Epidemiology Case
+Management System. Use this structure:
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+# Epidemiology Case Management System
 
-## How Do You Plan to Deploy Your Changes?
+## Overview
+One paragraph describing what this is (a Salesforce app for tracking
+communicable disease investigations from intake through contact
+tracing to closure, built to mirror local health department workflows).
+Mention it was built end-to-end using Salesforce DX and Claude Code.
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+## Architecture
+A brief bulleted tour of the four custom objects (Case__c,
+Patient_Contact__c, Exposure_Site__c, Disease__c) and how they relate.
+Include a simple ASCII diagram showing the object relationships.
 
-## Configure Your Salesforce DX Project
+## Features
+Bulleted list:
+- Automated case intake (trigger sets defaults on new cases)
+- Status lifecycle enforcement (4-state machine, closed-case lockout)
+- Contact elicitation LWC for investigators
+- Case timeline LWC aggregating multi-source events
+- Metadata-driven auto-assignment (zip prefix + severity routing)
+- Record-triggered Flow for seamless investigator assignment
+- 85%+ Apex test coverage
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## Technology Stack
+Apex, Lightning Web Components, Flow, SOQL, Custom Metadata Types,
+Salesforce DX, built with Claude Code as AI pair programmer.
 
-## Read All About It
+## Setup
+Step-by-step deployment instructions for someone cloning the repo:
+1. Prerequisites (Salesforce CLI, a Developer Edition org)
+2. Clone and authorize the org (sf org login web)
+3. Deploy the source (sf project deploy start)
+4. Assign the ECMS_Admin permission set
+5. Run seed scripts to populate reference data
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+## Testing
+How to run the test suite and expected coverage.
+
+## Portfolio Note
+One paragraph mentioning that this was built as a portfolio project
+and highlighting interesting technical choices — particularly the
+metadata-driven assignment architecture, the @TestVisible mocking
+pattern for Custom Metadata tests, and the use of
+Metadata.Operations.enqueueDeployment for programmatic CMT record
+seeding.
+
+Keep the tone professional but not stiff. Use code blocks for
+commands. No emojis in headings.
